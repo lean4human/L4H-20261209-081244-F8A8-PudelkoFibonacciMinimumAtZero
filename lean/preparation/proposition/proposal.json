@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $N\\in\\mathbb N$, put $S_N=[-N,N]^2\\cap\\mathbb Z^2$. For each $(x,y)\\in S_N$, let $a\\colon\\mathbb Z\\to\\mathbb Z$ have $a_0=x$, $a_1=y$, and $a_{k+2}=a_{k+1}+a_k$ for every $k\\in\\mathbb Z$. The recurrence determines $a$ in both directions. Define",
+      "id": "bilateral-fibonacci",
+      "lean_fragment": "def PudelkoFibonacciMinimumAtZero.IsBilateralFibonacci (x y : ℤ) (a : ℤ → ℤ) : Prop :=\n  a 0 = x ∧ a 1 = y ∧ ∀ k : ℤ, a (k + 2) = a (k + 1) + a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_N(0)=\\frac{\\#\\{(x,y)\\in S_N:\\ |a_0|\\le |a_k|\\text{ for every }k\\in\\mathbb Z\\}}{(2N+1)^2}.\n$$\nThe square includes its boundary, each pair has the same weight, and a tie for the minimum at index $0$ counts. The probabilities are rational, and positive rational tolerances suffice for the usual limit.",
+      "id": "global-minimum-at-zero",
+      "lean_fragment": "def PudelkoFibonacciMinimumAtZero.min0 (x y : ℤ) : Prop :=\n  ∀ a : ℤ → ℤ, PudelkoFibonacciMinimumAtZero.IsBilateralFibonacci x y a →\n    ∀ k : ℤ, |a 0| ≤ |a k|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\in\\mathbb N$, put $S_N=[-N,N]^2\\cap\\mathbb Z^2$. For each $(x,y)\\in S_N$, let $a\\colon\\mathbb Z\\to\\mathbb Z$ have $a_0=x$, $a_1=y$, and $a_{k+2}=a_{k+1}+a_k$ for every $k\\in\\mathbb Z$. The recurrence determines $a$ in both directions. Define\n$$\nP_N(0)=\\frac{\\#\\{(x,y)\\in S_N:\\ |a_0|\\le |a_k|\\text{ for every }k\\in\\mathbb Z\\}}{(2N+1)^2}.\n$$\nThe square includes its boundary, each pair has the same weight, and a tie for the minimum at index $0$ counts. The probabilities are rational, and positive rational tolerances suffice for the usual limit.",
+      "id": "uniform-bounded-probability",
+      "lean_fragment": "noncomputable def PudelkoFibonacciMinimumAtZero.boundedMin0Probability (N : ℕ) : ℚ := by\n  classical\n  exact (((Finset.Icc (-(N : ℤ)) (N : ℤ) ×ˢ\n      Finset.Icc (-(N : ℤ)) (N : ℤ)).filter\n        fun p : ℤ × ℤ => PudelkoFibonacciMinimumAtZero.min0 p.1 p.2).card : ℚ) /\n    (((2 * N + 1 : ℕ) : ℚ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposition to prove or disprove is\n$$\n\\forall \\varepsilon\\in\\mathbb Q_{>0}\\ \\exists N_0\\in\\mathbb N\\ \\forall N\\in\\mathbb N,\\quad\nN\\ge N_0\\ \\Longrightarrow\\ \\left|P_N(0)-\\frac14\\right|<\\varepsilon.\n$$",
+      "id": "one-quarter-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℚ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n    |PudelkoFibonacciMinimumAtZero.boundedMin0Probability N - 1 / 4| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bb10f407ca815c8ce232a180c7953c0219efb6d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the predicted limit as a rational epsilon condition for the Fibonacci recurrence at zero, with the minimum event counted over the closed integer square.",
+      "credit": "Marc T. Pudelko proposed the value in Conjecture 8, equation (13), and the bounded limit in the remark containing equation (14), on PDF page 8 of arXiv:2510.24882v5. TrureTuring supplies the later formal disproof.",
+      "motivation": "Pudelko proposes a probability for the location of an absolute minimum. The bounded initialization remark asks whether the probabilities obtained from finite integer squares approach the formula, which predicts one quarter at index zero.",
+      "statement": "Does the probability $P_N(0)$ that the absolute value of a bilaterally indexed Fibonacci sequence attains its global minimum at index $0$ converge to $1/4$ as $N\\to\\infty$, when the initial pair is chosen uniformly from the integer points of $[-N,N]^2$?\n\nThe proposition to prove or disprove is\n$$\n\\forall \\varepsilon\\in\\mathbb Q_{>0}\\ \\exists N_0\\in\\mathbb N\\ \\forall N\\in\\mathbb N,\\quad\nN\\ge N_0\\ \\Longrightarrow\\ \\left|P_N(0)-\\frac14\\right|<\\varepsilon.\n$$",
+      "title": "Pudelko’s Conjecture 8 on the Fibonacci minimum at index zero under bounded initialization"
+    },
+    "zh": {
+      "contribution": "冻结命题以正有理误差和自然数阈值写出指标零的预测极限，并在闭整数方框上计数双向斐波那契递推的绝对值最小事件。",
+      "credit": "Marc T. Pudelko 在 arXiv:2510.24882v5 第 8 页猜想 8 的式（13）提出预测值，并在式（14）提出有界初值极限。后续形式化否证来自 TrureTuring。",
+      "motivation": "Pudelko 提出数列绝对值最小处的概率公式。有界初值评注进一步询问，有限整数方框上的概率是否趋于公式给出的值，其中指标零的预测值为四分之一。",
+      "statement": "从 $[-N,N]^2$ 的整数点中等概率选取初值对。对双向斐波那契数列，绝对值在指标 $0$ 处达到全局最小值的概率 $P_N(0)$，是否在 $N\\to\\infty$ 时趋于 $1/4$？\n\n待证明或否证的命题为\n$$\n\\forall \\varepsilon\\in\\mathbb Q_{>0}\\ \\exists N_0\\in\\mathbb N\\ \\forall N\\in\\mathbb N,\\quad\nN\\ge N_0\\ \\Longrightarrow\\ \\left|P_N(0)-\\frac14\\right|<\\varepsilon.\n$$",
+      "title": "Pudelko 猜想 8 中有界初值下斐波那契递推在指标 0 处达到绝对值最小值的概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081244-F8A8-PudelkoFibonacciMinimumAtZero",
+  "review_scope": {
+    "boundary_cases": "The closed square includes endpoints and the zero pair, and a tie counts at zero. The singleton square at N = 0 has probability one, and the positive denominator is defined at every radius.",
+    "correspondence": {
+      "conclusion": "For every positive rational epsilon there is a natural threshold such that the absolute difference between the bounded probability and one quarter is strictly below epsilon for every radius at or above the threshold.",
+      "correspondence": "The recurrence is reversible, so every initial pair has exactly one bilateral solution. The product of inclusive intervals and its filtered cardinality realize uniform counting. Density of positive rational tolerances yields the ordinary real limit.",
+      "definitions": "Use the plus-sign Fibonacci recurrence on all integer indices with its prescribed pair at zero and one. Index zero is counted whenever its absolute value is less than or equal to every other absolute value.",
+      "hypotheses": "The initial pair is sampled uniformly from all ordered integer points in the closed square of radius N. The bound applies to the pair and the comparisons range over the entire bilateral sequence.",
+      "reviewer": "site-review-H9P9klJwtHXDcF2p7CfqjxzB6WwpUKn7iggGxgC40-A",
+      "scope": "The manuscript records the plus-sign Fibonacci case at index zero from equations (13) and (14). Marc T. Pudelko is the proposer of the displayed value and bounded limit. The other index formulas and the rate question have their own source coordinates.",
+      "source_statement": "Pudelko's Conjecture 8 defines the position of an absolute minimum for both bilateral recurrences. Equation (13) assigns one quarter to position zero and the bounded-initialization remark in equation (14) states the expected limit. Both are on PDF page 8 of arXiv:2510.24882v5."
+    },
+    "dependencies": "The target uses Mathlib rational arithmetic, absolute values, integer intervals and finite products. The later disproof cites the independently pinned TrureTuring declaration with the same definitions.",
+    "domains": "Initial values, sequence values and sequence indices are integers. N and its threshold are natural numbers. The probability and the tolerance are rational numbers.",
+    "nonvacuity": "Every initial pair extends to a bilateral integer sequence by forward addition and backward subtraction. Every radius contains the zero pair, which satisfies the event.",
+    "preparer": "site-publication-3bb10f407ca815c8ce232a180c7953c0219efb6d",
+    "reviewer": "site-review-H9P9klJwtHXDcF2p7CfqjxzB6WwpUKn7iggGxgC40-A",
+    "source_sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021",
+    "target_digest": "faf3020d221a9d5f3af4356d2896c71de3c10873bf15ecc4ffef4ef6e1d749b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marc T. Pudelko"
+    ],
+    "locator": "arXiv:2510.24882v5, §3, PDF p. 8, Conjecture 8, the n = 0 row of (13) and the bounded-initialization remark, equation (14). 第 3 节，PDF 第 8 页，猜想 8、式 (13) 的 $n=0$ 一项，以及有界初值的评注式 (14)。",
+    "path": "README.md",
+    "prior_credit": "Marc T. Pudelko proposed the value one quarter in Conjecture 8 and stated the corresponding bounded-initialization limit in the remark containing (14).",
+    "revision": "3bb10f407ca815c8ce232a180c7953c0219efb6d",
+    "sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021"
+  },
+  "source_digest": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021",
+  "sources": {
+    "README.md": {
+      "sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Field.Rat\nimport Mathlib.Algebra.Order.Group.Abs\nimport Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Int.Interval\n\n/-- The Fibonacci recurrence with initial values at indices zero and one. -/\ndef PudelkoFibonacciMinimumAtZero.IsBilateralFibonacci (x y : ℤ) (a : ℤ → ℤ) : Prop :=\n  a 0 = x ∧ a 1 = y ∧ ∀ k : ℤ, a (k + 2) = a (k + 1) + a k\n\n/-- Index zero attains the global minimum of the absolute values, with ties allowed. -/\ndef PudelkoFibonacciMinimumAtZero.min0 (x y : ℤ) : Prop :=\n  ∀ a : ℤ → ℤ, PudelkoFibonacciMinimumAtZero.IsBilateralFibonacci x y a →\n    ∀ k : ℤ, |a 0| ≤ |a k|\n\n/-- Probability under the uniform law on the integer points of the closed square. -/\nnoncomputable def PudelkoFibonacciMinimumAtZero.boundedMin0Probability (N : ℕ) : ℚ := by\n  classical\n  exact (((Finset.Icc (-(N : ℤ)) (N : ℤ) ×ˢ\n      Finset.Icc (-(N : ℤ)) (N : ℤ)).filter\n        fun p : ℤ × ℤ => PudelkoFibonacciMinimumAtZero.min0 p.1 p.2).card : ℚ) /\n    (((2 * N + 1 : ℕ) : ℚ) ^ 2)\n\n/-- Pudelko's Conjecture 8 at index zero for the Fibonacci recurrence, with equation (14). -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℚ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n    |PudelkoFibonacciMinimumAtZero.boundedMin0Probability N - 1 / 4| < ε\n",
+    "state": "preparing",
+    "target_digest": "faf3020d221a9d5f3af4356d2896c71de3c10873bf15ecc4ffef4ef6e1d749b6"
+  },
+  "target_id": "proposition"
+}
