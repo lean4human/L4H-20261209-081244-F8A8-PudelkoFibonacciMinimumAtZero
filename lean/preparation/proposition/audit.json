@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Using k = -1 gives a(-1) = y - x and using k = -2 gives a(-2) = 2x - y. The same recurrence covers negative indices and the all-zero pair.",
+      "clause": "bilateral-fibonacci",
+      "conclusion": "The predicate specifies the entire bilateral sequence associated with a chosen initial pair, as required for comparing its absolute values.",
+      "definitions": "The values at zero and one are exactly x and y. Reindexing the paper's a_n = a_(n-1) + a_(n-2) by n = k + 2 gives the Lean identity.",
+      "dependencies": "Integer addition and subtraction supply both directions of the recurrence. The definition uses an integer-valued function, equalities and universal quantification.",
+      "hypotheses": "A sequence belongs to this initial pair precisely when both initial-value equalities and the recurrence hold. The sampling bounds on x and y are imposed by the probability definition.",
+      "nonvacuity": "Forward addition and backward subtraction construct an integer sequence for each x and y. Induction in both directions establishes uniqueness.",
+      "quantifiers": "The definition takes a pair of integers and a sequence from integers to integers. The recurrence identity is required for every integer k.",
+      "scope_and_credit": "Pudelko gives the Fibonacci and parity recurrences in Conjecture 8 and discusses both directions of the integer index. This clause uses the Fibonacci recurrence with the plus sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes negative indices and is reflexive at k = 0. Every pair with x = 0 passes because all absolute values are nonnegative.",
+      "clause": "global-minimum-at-zero",
+      "conclusion": "The predicate holds precisely when zero is a global minimizer of the absolute values along the unique bilateral sequence.",
+      "definitions": "A minimum at zero is expressed by |a(0)| ≤ |a(k)| at every index. The weak comparison counts zero whenever it attains the minimum, including ties.",
+      "dependencies": "The minimum event uses the bilateral recurrence predicate and the ordered additive group absolute value on integers.",
+      "hypotheses": "The implication restricts sequences to those realizing the chosen pair and recurrence. Reversibility gives exactly one such sequence for each pair.",
+      "nonvacuity": "Every pair admits a bilateral sequence, so the implication tests an existing sequence. The pair (0, 0) passes, and the pair (1, 0) fails at k = 1.",
+      "quantifiers": "For each candidate pair the predicate requires the comparison for every bilateral solution with that pair and for every integer index k.",
+      "scope_and_credit": "Conjecture 8 describes attainment of an absolute minimum at position n. The frozen manuscript spells out the weak inequality convention at n = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inclusive integer intervals retain both endpoints and all points on the axes. At N = 0 the square is the singleton zero pair and the quotient equals one.",
+      "clause": "uniform-bounded-probability",
+      "conclusion": "The numerator and denominator are interpreted in the rationals, so their quotient is the uniform probability of the event on the finite square.",
+      "definitions": "Filtering the Cartesian product by min0 counts exactly the favorable pairs. The interval has 2N + 1 integer points, giving the square cardinality (2N + 1)^2.",
+      "dependencies": "Finset.Icc and the finite product build the sample space, filter and card count its favorable points, and rational division computes the probability.",
+      "hypotheses": "The product bounds constrain both initial coordinates, with equal weight for each pair in the closed square. Classical decidability supplies the filter on the minimum event.",
+      "nonvacuity": "Each interval contains zero and has positive cardinality. The pair (0, 0) is always favorable, and for N ≥ 1 the pair (1, 0) is an adverse outcome.",
+      "quantifiers": "For every natural radius N, the finite product enumerates every ordered pair of integers whose two coordinates lie between -N and N.",
+      "scope_and_credit": "The bounded sample space comes from the remark around equation (14) on page 8. The manuscript implements the uniform initialization by equal weight on the square's integer pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is strict in the tolerance and includes N = N₀. Radius zero has a defined probability, and allowing later thresholds gives the usual eventual condition.",
+      "clause": "one-quarter-limit",
+      "conclusion": "The frozen proposition asserts convergence of P_N(0) to one quarter in the affirmative. A disproof must establish the negation of this same quantified proposition.",
+      "definitions": "Equation (14) expresses an error tending to zero. The Lean absolute difference measures that error with P(0) specialized to the value 1/4 from equation (13).",
+      "dependencies": "The epsilon condition uses the bounded probability and rational order and absolute value. Positive rationals are cofinal toward zero among positive real tolerances.",
+      "hypotheses": "The epsilon premise imposes positivity, and the radius premise selects all sufficiently large natural radii, with the threshold itself included.",
+      "nonvacuity": "Positive rational tolerances exist, including 1/72, and for every natural threshold there are arbitrarily large natural radii at or above it.",
+      "quantifiers": "The Lean binders choose each positive rational epsilon first, then a natural threshold N₀, and require the inequality at every natural N with N₀ ≤ N.",
+      "scope_and_credit": "Pudelko proposed the limit through the zero row of equation (13) and equation (14). The fixed TrureTuring theorem supplies the subsequent disproof of this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46c4af0340d5d9f62d1be5d105e08f47dc1d34e582e8b8e2f20f04f06283705a",
+  "repository": "lean4human/L4H-20261209-081244-F8A8-PudelkoFibonacciMinimumAtZero",
+  "reviewer_operation": "site-review-H9P9klJwtHXDcF2p7CfqjxzB6WwpUKn7iggGxgC40-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF page 8 of arXiv:2510.24882v5 gives the two recurrences, defines the absolute-minimum event, states the value 1/4 at n = 0 in equation (13), and predicts convergence for bounded integer initializations in equation (14). The four clauses account for the entire registered specialization. The frozen target uses the unique bilateral Fibonacci sequence, all integer comparison indices with ties counted, uniform finite counting on the closed square, and a strict epsilon bound at every radius past a threshold. Positive rational tolerances characterize the ordinary real limit. Pudelko supplies the conjectured value and convergence, and the later disproof is attributed to TrureTuring. The remaining index formulas and the rate belong to the wider source conjecture and its remark.",
+  "source_digest": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021",
+  "target_id": "proposition"
+}
