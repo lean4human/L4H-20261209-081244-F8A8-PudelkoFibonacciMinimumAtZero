@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081244-F8A8-PudelkoFibonacciMinimumAtZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the probability $P_N(0)$ that the absolute value of a bilaterally indexed Fibonacci sequence attains its global minimum at index $0$ converge to $1/4$ as $N\\to\\infty$, when the initial pair is chosen uniformly from the integer points of $[-N,N]^2$?\n\nThe proposition to prove or disprove is\n$$\n\\forall \\varepsilon\\in\\mathbb Q_{>0}\\ \\exists N_0\\in\\mathbb N\\ \\forall N\\in\\mathbb N,\\quad\nN\\ge N_0\\ \\Longrightarrow\\ \\left|P_N(0)-\\frac14\\right|<\\varepsilon.\n$$",
+          "title": "Pudelko’s Conjecture 8 on the Fibonacci minimum at index zero under bounded initialization",
+          "value": "This case tests the proposed one-quarter probability under the paper’s bounded integer sampling rule. The limit concerns a global minimum across all integer indices, so estimates on arbitrarily large sampling squares decide whether that value is possible."
+        },
+        "zh": {
+          "statement": "从 $[-N,N]^2$ 的整数点中等概率选取初值对。对双向斐波那契数列，绝对值在指标 $0$ 处达到全局最小值的概率 $P_N(0)$，是否在 $N\\to\\infty$ 时趋于 $1/4$？\n\n待证明或否证的命题为\n$$\n\\forall \\varepsilon\\in\\mathbb Q_{>0}\\ \\exists N_0\\in\\mathbb N\\ \\forall N\\in\\mathbb N,\\quad\nN\\ge N_0\\ \\Longrightarrow\\ \\left|P_N(0)-\\frac14\\right|<\\varepsilon.\n$$",
+          "title": "Pudelko 猜想 8 中有界初值下斐波那契递推在指标 0 处达到绝对值最小值的概率",
+          "value": "这一子问检验论文提出的四分之一概率能否在有界整数初值取样下成立。绝对值须在所有整数指标上比较，因而可以用任意大取样方框上的估计来判断这一极限值是否可能。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marc T. Pudelko"
+        ],
+        "locator": "arXiv:2510.24882v5, §3, PDF p. 8, Conjecture 8, the n = 0 row of (13) and the bounded-initialization remark, equation (14). 第 3 节，PDF 第 8 页，猜想 8、式 (13) 的 $n=0$ 一项，以及有界初值的评注式 (14)。",
+        "path": "README.md",
+        "prior_credit": "Marc T. Pudelko proposed the value one quarter in Conjecture 8 and stated the corresponding bounded-initialization limit in the remark containing (14).",
+        "revision": "3bb10f407ca815c8ce232a180c7953c0219efb6d",
+        "sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021"
+      },
+      "state": "preparing",
+      "target_digest": "faf3020d221a9d5f3af4356d2896c71de3c10873bf15ecc4ffef4ef6e1d749b6"
+    }
+  }
 }
