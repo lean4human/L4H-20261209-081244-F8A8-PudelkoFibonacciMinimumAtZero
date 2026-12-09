@@ -24,6 +24,30 @@
           "value": "这一子问检验论文提出的四分之一概率能否在有界整数初值取样下成立。绝对值须在所有整数指标上比较，因而可以用任意大取样方框上的估计来判断这一极限值是否可能。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed square includes endpoints and the zero pair, and a tie counts at zero. The singleton square at N = 0 has probability one, and the positive denominator is defined at every radius.",
+        "correspondence": {
+          "conclusion": "For every positive rational epsilon there is a natural threshold such that the absolute difference between the bounded probability and one quarter is strictly below epsilon for every radius at or above the threshold.",
+          "correspondence": "The recurrence is reversible, so every initial pair has exactly one bilateral solution. The product of inclusive intervals and its filtered cardinality realize uniform counting. Density of positive rational tolerances yields the ordinary real limit.",
+          "definitions": "Use the plus-sign Fibonacci recurrence on all integer indices with its prescribed pair at zero and one. Index zero is counted whenever its absolute value is less than or equal to every other absolute value.",
+          "hypotheses": "The initial pair is sampled uniformly from all ordered integer points in the closed square of radius N. The bound applies to the pair and the comparisons range over the entire bilateral sequence.",
+          "reviewer": "site-review-H9P9klJwtHXDcF2p7CfqjxzB6WwpUKn7iggGxgC40-A",
+          "scope": "The manuscript records the plus-sign Fibonacci case at index zero from equations (13) and (14). Marc T. Pudelko is the proposer of the displayed value and bounded limit. The other index formulas and the rate question have their own source coordinates.",
+          "source_statement": "Pudelko's Conjecture 8 defines the position of an absolute minimum for both bilateral recurrences. Equation (13) assigns one quarter to position zero and the bounded-initialization remark in equation (14) states the expected limit. Both are on PDF page 8 of arXiv:2510.24882v5."
+        },
+        "dependencies": "The target uses Mathlib rational arithmetic, absolute values, integer intervals and finite products. The later disproof cites the independently pinned TrureTuring declaration with the same definitions.",
+        "domains": "Initial values, sequence values and sequence indices are integers. N and its threshold are natural numbers. The probability and the tolerance are rational numbers.",
+        "evidence": {
+          "audit_sha256": "99ac64bfa4007a116b72fa8df65795b42a1c6b328a4fc905e6e098942bf2a70c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46c4af0340d5d9f62d1be5d105e08f47dc1d34e582e8b8e2f20f04f06283705a"
+        },
+        "nonvacuity": "Every initial pair extends to a bilateral integer sequence by forward addition and backward subtraction. Every radius contains the zero pair, which satisfies the event.",
+        "preparer": "site-publication-3bb10f407ca815c8ce232a180c7953c0219efb6d",
+        "reviewer": "site-review-H9P9klJwtHXDcF2p7CfqjxzB6WwpUKn7iggGxgC40-A",
+        "source_sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021",
+        "target_digest": "faf3020d221a9d5f3af4356d2896c71de3c10873bf15ecc4ffef4ef6e1d749b6"
+      },
       "source": {
         "authors": [
           "Marc T. Pudelko"
@@ -34,7 +58,7 @@
         "revision": "3bb10f407ca815c8ce232a180c7953c0219efb6d",
         "sha256": "837f0224d70cb4383100871ed03f79ccead8b4c2a2256b76c438fa652a719021"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "faf3020d221a9d5f3af4356d2896c71de3c10873bf15ecc4ffef4ef6e1d749b6"
     }
   }
